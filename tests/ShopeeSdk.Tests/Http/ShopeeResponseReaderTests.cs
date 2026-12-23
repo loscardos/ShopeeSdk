@@ -268,6 +268,38 @@ public sealed class ShopeeResponseReaderTests
     }
 
     [Fact]
+    public void ReadJsonEnvelope_MapsWalletWithdrawalIdsBeyondInt32()
+    {
+        var envelope =
+            ShopeeResponseReader
+                .ReadJsonEnvelope<PaymentGetWalletTransactionListResponse>("""
+        {
+          "request_id": "req-wallet",
+          "error": "",
+          "message": "",
+          "response": {
+            "more": false,
+            "transaction_list": [
+              {
+                "status": "COMPLETED",
+                "transaction_type": "WITHDRAWAL_CREATED",
+                "amount": -5000000,
+                "create_time": 1766500000,
+                "withdrawal_id": 987654321012345,
+                "root_withdrawal_id": 987654321012346,
+                "money_flow": "MONEY_OUT"
+              }
+            ]
+          }
+        }
+        """);
+
+        var item = envelope.Response!.TransactionList.Should().ContainSingle().Subject;
+        item.WithdrawalId.Should().Be(987654321012345);
+        item.RootWithdrawalId.Should().Be(987654321012346);
+    }
+
+    [Fact]
     public void ReadJsonEnvelope_MapsOrderProductLocationIdWhenProviderReturnsNumber()
     {
         var envelope =
