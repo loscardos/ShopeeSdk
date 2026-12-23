@@ -38,7 +38,11 @@ public static class ShopeeErrorClassifier
         if (normalized.Contains("busy", StringComparison.Ordinal)
             || normalized.Contains("server", StringComparison.Ordinal)
             || normalized.Contains("network", StringComparison.Ordinal)
-            || normalized.Contains("inner", StringComparison.Ordinal))
+            || normalized.Contains("inner", StringComparison.Ordinal)
+            || normalized.Contains("internal", StringComparison.Ordinal)
+            || normalized.Contains("system", StringComparison.Ordinal)
+            || normalized.Contains("timeout", StringComparison.Ordinal)
+            || normalized.Contains("unavailable", StringComparison.Ordinal))
         {
             return ShopeeErrorCategory.Transient;
         }
