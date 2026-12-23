@@ -661,9 +661,9 @@ public sealed record PaymentGetWalletTransactionListResponseTransactionListItem(
     [property: JsonPropertyName("buyer_name")] string? BuyerName = null,
     [property: JsonPropertyName("pay_order_list")] IReadOnlyList<PaymentGetWalletTransactionListResponseTransactionListItemPayOrderListItem>? PayOrderList = null,
     [property: JsonPropertyName("shop_name")] string? ShopName = null,
-    [property: JsonPropertyName("withdrawal_id")] int? WithdrawalId = null,
+    [property: JsonPropertyName("withdrawal_id")] long? WithdrawalId = null,
     [property: JsonPropertyName("reason")] string? Reason = null,
-    [property: JsonPropertyName("root_withdrawal_id")] int? RootWithdrawalId = null,
+    [property: JsonPropertyName("root_withdrawal_id")] long? RootWithdrawalId = null,
     [property: JsonPropertyName("transaction_tab_type")] string? TransactionTabType = null,
     [property: JsonPropertyName("money_flow")] string? MoneyFlow = null,
     [property: JsonPropertyName("outlet_shop_name")] string? OutletShopName = null
